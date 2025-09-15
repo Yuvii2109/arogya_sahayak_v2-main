@@ -1,0 +1,19 @@
+version: '3.9'
+services:
+  arogya:
+    build: .
+    image: arogya-sahayak:latest
+    ports:
+      - "8000:8000"
+      - "7860:7860"
+    environment:
+      - GRADIO_SERVER_NAME=0.0.0.0
+      - HF_HOME=/models_cache
+      - TRANSFORMERS_CACHE=/models_cache
+      - WHISPER_CACHE_DIR=/models_cache
+    volumes:
+      - ./arogya_queries.db:/app/arogya_queries.db
+      - ./models_cache:/models_cache
+    restart: unless-stopped
+
+
